@@ -32,7 +32,28 @@ defmodule Fal.DataStructures.FindJoeys do
   """
 
   @spec find_joeys(String.t(), [String.t()]) :: [String.t()]
-  def find_joeys(_word, _synonyms) do
-    raise "TODO: implement find_joeys/2"
+  def find_joeys(word, synonyms) do
+    Enum.filter(synonyms, fn synonym ->
+      case String.length(synonym) < String.length(word) do
+        true -> helper(word, synonym)
+        _ -> false
+      end
+    end)
+  end
+
+  defp helper(word, synonym) do
+    String.graphemes(word)
+    |> Enum.reduce_while(String.graphemes(synonym), fn
+      _c, [] ->
+        {:halt, []}
+
+      c, [h | rest] = acc ->
+        if h == c do
+          {:cont, rest}
+        else
+          {:cont, acc}
+        end
+    end)
+    |> then(&(&1 == []))
   end
 end
