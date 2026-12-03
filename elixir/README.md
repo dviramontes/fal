@@ -25,3 +25,14 @@ Mix equivalents are `mix test`, `mix format`, and `iex -S mix`. For commands fro
 Place exercise modules under `lib/fal/`, grouped by topic (for example, `data_structures`, `concurrency`, `data_processing`, or `financial`). Put matching `*_test.exs` files under `test/fal/` with the same topic layout.
 
 Put exercise descriptions in module documentation and use ExUnit assertions in tests. Follow the shared [exercise authoring guidance](../AGENTS.md#adding-exercises).
+
+## Advent of Code 2026
+
+Use `Aoc2026.Day01` as the template for each day. Add puzzle notes to the day's module in `lib/aoc2026/` and sample cases to the matching test file (for example, `test/aoc2026/day01_test.exs`). Each part takes the raw input string so it can be tested with samples without reading a file.
+
+From `elixir/`, create `inputs/aoc2026/` and save your personal input as `day01.txt` (use two digits for each day). This directory is ignored by Git. Run `mix test test/aoc2026` for the Advent of Code tests. Once you've implemented a part, run it against your input:
+
+```bash
+mix aoc2026 1    # Day 1, Part 1 (default)
+mix aoc2026 1 2  # Day 1, Part 2
+```

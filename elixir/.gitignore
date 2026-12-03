@@ -22,3 +22,6 @@ erl_crash.dump
 # Ignore package tarball (built via "mix hex.build").
 fal-*.tar
 
+# Personal Advent of Code puzzle inputs.
+/inputs/aoc2026/
+
