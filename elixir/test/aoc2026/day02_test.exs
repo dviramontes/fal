@@ -1,0 +1,20 @@
+defmodule Aoc2026.Day02Test do
+  use ExUnit.Case, async: true
+
+  alias Aoc2026.Day02
+
+  test "part 1 matches the official examples" do
+    assert Day02.part1("obbvb") == 16
+    assert Day02.part1("roygbv") == 11
+    assert Day02.part1("vbgyor") == 30
+    assert Day02.part1("vvvvvv") == 35
+  end
+
+  test "part 1 moves a full cycle when the first instruction is red" do
+    assert Day02.part1("r") == 6
+  end
+
+  test "part 1 accepts a trailing newline from the input file" do
+    assert Day02.part1("o\n") == 1
+  end
+end
