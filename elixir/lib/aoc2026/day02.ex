@@ -12,15 +12,47 @@ defmodule Aoc2026.Day02 do
   Hint: You don't need to build the entire path. What information about
   the robot's current waypoint is enough to figure out the next move?
 
-  Part 2 unlocks after you submit the correct answer to Part 1.
+  Part 2: Rearrange the program to maximize the total distance, using
+  every instruction exactly once and still starting at red. Return the
+  maximum distance. For example, `rybryb` can become `rrbbyy`, giving `32`.
+
+  Hint: Each move adds the change in waypoint index, plus 6 if the index
+  stays the same or decreases. What happens when you sum those changes?
   """
   @waypoint ["r", "o", "y", "g", "b", "v"]
 
   def part1(input) do
-    # "obbvb" => 1 + 3 + 6 + 1 + 5 = 16
+    input
+    |> parse()
+    |> distance()
+  end
+
+  def part2(input) do
+    input
+    |> parse()
+    |> Enum.sort_by(&waypoint/1, :desc)
+    |> distance()
+  end
+
+  defp parse(input) do
     input
     |> String.trim_trailing()
     |> String.graphemes()
+  end
+
+  defp waypoint(element) do
+    case element do
+      "r" -> 6
+      "o" -> 1
+      "y" -> 2
+      "g" -> 3
+      "b" -> 4
+      "v" -> 5
+    end
+  end
+
+  def distance(program) do
+    program
     |> Enum.reduce(
       {"r", 0},
       fn next_color, {current_color, total_distance} = _acc ->
@@ -50,6 +82,4 @@ defmodule Aoc2026.Day02 do
     )
     |> then(&elem(&1, 1))
   end
-
-  def part2(_input), do: :not_implemented
 end
